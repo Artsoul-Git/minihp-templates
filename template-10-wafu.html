@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>旅館 月光 ― 季節を、味わう宿</title>
+
+<!--
+============================================================
+  ミニホームページ・テンプレート集 ⑩ WAFU（和風・伝統）
+  - 想定業種: 和食店・割烹・寿司、旅館・料亭、温泉宿、
+              茶道・華道教室、呉服店、和菓子店、神社仏閣関連
+  - コンセプト: 季節を味わう、静謐、伝統美、おもてなしの心
+  - 配色: 和紙ベージュ × 墨色 × 朱（控えめ）× 金（差し色）
+============================================================
+
+【Claude Codeへのコピペ用プロンプト】
+このHTMLをベースに、以下の情報で書き換えてください。
+- 屋号:          [ここに屋号]
+- キャッチ:       [ここに一言キャッチ（縦書きにも対応）]
+- 紹介文:         [ここに2〜3文]
+- 四季紹介:       [春・夏・秋・冬それぞれの素材・料理]
+- サービス3つ:    [サービス名+説明 × 3（壱・弐・参で番号）]
+- 営業時間:       [チェックイン / アウト / 営業期間]
+- 住所:           [〒+住所]
+- 電話:           [電話番号]
+- メール:         [メールアドレス]
+
+画像URLの seed= の値を屋号にちなんだものに変えると統一感が出ます。
+
+【画像差し替え方法】
+- 自社写真があれば img の src を差し替える
+- フリー素材を使う場合のおすすめ:
+  - 写真AC（和風素材豊富）: https://www.photo-ac.com/
+  - O-DAN（日本語横断検索）: https://o-dan.net/ja/
+  - Unsplash: https://unsplash.com/
+- 現在の画像は Lorem Picsum (https://picsum.photos/) のランダム画像
+============================================================
+-->
+
+<style>
+  /* ============================================================
+     :root ─ 配色をここでまとめて編集できます
+  ============================================================ */
+  :root {
+    --bg-base:    #f4ecd8;
+    --bg-soft:    #e8dcc0;
+    --card:       #fffcf5;
+    --text:       #2c2620;
+    --text-soft:  #6b5d44;
+    --accent:     #b7282e;
+    --accent-dk:  #8a1e22;
+    --secondary:  #2d4a3e;
+    --gold:       #b8860b;
+    --line:       #c8b894;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS PMincho", serif;
+    color: var(--text);
+    line-height: 1.9;
+    background: var(--bg-base);
+    min-height: 100vh;
+    /* ───── 和紙テクスチャ：repeating gradient で繊維風 ───── */
+    background-image:
+      radial-gradient(ellipse at top, rgba(184, 134, 11, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(183, 40, 46, 0.05) 0%, transparent 60%),
+      repeating-linear-gradient(
+        45deg,
+        rgba(58, 50, 42, 0.015) 0px,
+        rgba(58, 50, 42, 0.015) 2px,
+        transparent 2px,
+        transparent 6px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(58, 50, 42, 0.015) 0px,
+        rgba(58, 50, 42, 0.015) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+  }
+
+  /* ───── 微小ノイズ（墨のにじみ） ───── */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,0,0,0.04) 0%, transparent 8%),
+      radial-gradient(circle at 70% 70%, rgba(0,0,0,0.03) 0%, transparent 10%),
+      radial-gradient(circle at 90% 20%, rgba(0,0,0,0.025) 0%, transparent 6%),
+      radial-gradient(circle at 10% 80%, rgba(0,0,0,0.03) 0%, transparent 9%);
+  }
+
+  img { max-width: 100%; height: auto; display: block; }
+
+  /* ============================================================
+     HERO ─ ファーストビュー
+  ============================================================ */
+  .hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 60px 24px;
+    position: relative; overflow: hidden;
+    z-index: 1;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://pixabay.com/get/g078d29215c8f114e67ac6b91f49d967f8c47a1d3c9578fb5aae01358c81434e642d17ba2c1d07e881826ee04dc95b84f_640.jpg');
+    background-size: cover; background-position: center;
+    opacity: 0.22; filter: sepia(0.5) contrast(0.9);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 25%, rgba(244, 236, 216, 0.75) 100%);
+  }
+
+  /* ───── 四隅の鉤罫線（くぎけい） ───── */
+  .hero-inner {
+    position: relative; z-index: 2; max-width: 720px;
+    padding: 64px 48px;
+  }
+  .hero-inner::before,
+  .hero-inner::after {
+    content: "";
+    position: absolute;
+    width: 36px; height: 36px;
+    border: 1px solid var(--text);
+  }
+  .hero-inner::before {
+    top: 0; left: 0;
+    border-right: none; border-bottom: none;
+  }
+  .hero-inner::after {
+    bottom: 0; right: 0;
+    border-left: none; border-top: none;
+  }
+
+  .eyebrow {
+    display: inline-block; font-size: 17px; letter-spacing: 0.5em;
+    color: var(--text);
+    padding: 6px 24px;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+    margin-bottom: 32px;
+  }
+  .name {
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    font-size: clamp(52px, 10.4vw, 99px);
+    font-weight: 300; letter-spacing: 0.2em;
+    line-height: 1.3; margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  /* ───── 縦書きキャッチ ───── */
+  .vertical-catch {
+    display: inline-flex; gap: 16px;
+    margin: 12px auto 28px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .vertical-catch span {
+    writing-mode: vertical-rl;
+    -ms-writing-mode: tb-rl;
+    font-family: "Yu Mincho", serif;
+    font-size: clamp(23px, 3.4vw, 29px);
+    letter-spacing: 0.4em;
+    color: var(--text-soft);
+    line-height: 1.8;
+    height: 7em;
+    padding: 4px 2px;
+  }
+  .vertical-catch span:first-child {
+    border-right: 1px solid var(--line);
+    padding-right: 12px;
+  }
+
+  .message {
+    font-size: clamp(18px, 2.6vw, 22px);
+    color: var(--text-soft); max-width: 560px; margin: 0 auto;
+    line-height: 2.2;
+  }
+  .scroll-cue {
+    margin-top: 56px; font-size: 14px;
+    letter-spacing: 0.4em; color: var(--text-soft);
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); opacity: 0.6; }
+    50%     { transform: translateY(8px); opacity: 1; }
+  }
+
+  /* ============================================================
+     共通: セクション
+  ============================================================ */
+  section.block {
+    max-width: 880px; margin: 0 auto; padding: 88px 24px;
+    position: relative; z-index: 1;
+  }
+  /* ───── 墨色二重線セクション境界 ───── */
+  section.block::before {
+    content: "";
+    display: block;
+    width: 80px; height: 5px;
+    margin: 0 auto 48px;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+  }
+  .section-label {
+    text-align: center; font-size: 16px; letter-spacing: 0.5em;
+    color: var(--text-soft); margin-bottom: 12px;
+  }
+  .section-title {
+    text-align: center; font-family: "Yu Mincho", serif;
+    font-size: clamp(29px, 5.2vw, 39px); font-weight: 300;
+    letter-spacing: 0.3em; margin-bottom: 56px;
+    color: var(--text);
+  }
+
+  /* ============================================================
+     ABOUT
+  ============================================================ */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  }
+  .about-text {
+    font-size: 21px; line-height: 2.3; color: var(--text-soft);
+    letter-spacing: 0.05em;
+  }
+  .about-img {
+    border-radius: 2px; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(44, 38, 32, 0.2);
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+  }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.1); }
+
+  /* ───── 四季のお料理 ───── */
+  .seasons {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-top: 56px;
+  }
+  .season {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 24px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .season::before {
+    content: ""; position: absolute;
+    top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .season-kanji {
+    font-family: "Yu Mincho", serif;
+    font-size: 34px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .season-name {
+    font-size: 14px; letter-spacing: 0.3em;
+    color: var(--text-soft); margin-bottom: 10px;
+  }
+  .season-desc {
+    font-size: 17px; color: var(--text);
+    line-height: 1.7; letter-spacing: 0.05em;
+  }
+
+  /* ============================================================
+     SERVICE
+  ============================================================ */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 2px; padding: 40px 24px 32px; text-align: center;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  /* 鉤罫線（カードの四隅） */
+  .service-card::before, .service-card::after {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    border: 1px solid var(--text);
+  }
+  .service-card::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+  .service-card::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(44, 38, 32, 0.18);
+  }
+  .service-num {
+    display: inline-block; width: 48px; height: 48px; line-height: 48px;
+    border: 1px solid var(--text);
+    border-radius: 50%;
+    color: var(--text);
+    font-family: "Yu Mincho", serif; font-size: 29px;
+    margin-bottom: 18px;
+    background: var(--bg-base);
+    letter-spacing: 0;
+  }
+  .service-name {
+    font-size: 23px; font-weight: 400; margin-bottom: 14px;
+    letter-spacing: 0.25em;
+    color: var(--text);
+  }
+  .service-desc {
+    font-size: 18px; color: var(--text-soft); line-height: 1.9;
+    letter-spacing: 0.05em;
+  }
+
+  /* ============================================================
+     GALLERY
+  ============================================================ */
+  .gallery {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .gallery-item {
+    aspect-ratio: 1; overflow: hidden; border-radius: 2px;
+    box-shadow: 0 6px 16px rgba(44, 38, 32, 0.15);
+    border: 1px solid var(--line);
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s, filter 0.6s;
+    filter: sepia(0.08);
+  }
+  .gallery-item:hover img { transform: scale(1.05); filter: sepia(0); }
+
+  /* ============================================================
+     CONTACT
+  ============================================================ */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 2px; padding: 36px 28px;
+    position: relative;
+  }
+  .contact-card::before, .contact-card::after {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    border: 1px solid var(--text);
+  }
+  .contact-card::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+  .contact-card::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+  .contact-card h3 {
+    font-size: 17px; letter-spacing: 0.5em; color: var(--text);
+    text-align: center; margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--text);
+    position: relative;
+    font-weight: 400;
+  }
+  .contact-card h3::after {
+    content: ""; position: absolute;
+    left: 0; right: 0; bottom: -4px;
+    height: 1px; background: var(--text);
+  }
+  .contact-card dl { display: grid; grid-template-columns: 80px 1fr; gap: 10px 16px; }
+  .contact-card dt { font-size: 17px; color: var(--text-soft); letter-spacing: 0.15em; }
+  .contact-card dd { font-size: 18px; color: var(--text); letter-spacing: 0.05em; }
+  .contact-card a {
+    color: var(--accent-dk); text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* ============================================================
+     FOOTER + 固定CTA (スマホのみ)
+     ボトムCTA: 墨色背景に金縁
+  ============================================================ */
+  footer {
+    text-align: center; padding: 48px 24px 100px;
+    font-size: 16px; letter-spacing: 0.4em; color: var(--text-soft);
+    border-top: 1px solid var(--line); margin-top: 40px;
+    position: relative; z-index: 1;
+  }
+  .cta-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+    background: var(--text);
+    color: var(--bg-base);
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    text-align: center; font-size: 20px; letter-spacing: 0.3em;
+    text-decoration: none;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    border-top: 2px solid var(--gold);
+    min-height: 44px;
+    font-family: "Yu Mincho", serif;
+  }
+
+  /* ============================================================
+     レスポンシブ (スマホ)
+  ============================================================ */
+  @media (max-width: 720px) {
+    .hero-inner { padding: 48px 28px; }
+    .vertical-catch span { height: 6em; font-size: 23px; }
+    .about-grid { grid-template-columns: 1fr; gap: 28px; }
+    .seasons { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .services { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    section.block { padding: 64px 20px; }
+    section.block::before { margin-bottom: 36px; }
+    .section-title { margin-bottom: 40px; letter-spacing: 0.2em; }
+    .cta-bar { display: block; }
+    footer { padding-bottom: 100px; }
+  }
+
+  /* ========== 閉じるボタン（新タブ用） ========== */
+  .__close-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 9999;
+    background: rgba(255, 255, 255, 0.92);
+    color: #222;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 999px;
+    padding: 11px 22px 11px 20px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .__close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    background: #fff;
+  }
+  .__close-btn .__close-x {
+    display: inline-block;
+    width: 22px; height: 22px; line-height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.08);
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  @media (max-width: 600px) {
+    .__close-btn { top: 12px; right: 12px; padding: 9px 16px 9px 14px; font-size: 13px; }
+    .__close-btn .__close-x { width: 20px; height: 20px; line-height: 20px; font-size: 12px; }
+  }
+
+
+  /* ========== コード取得トリガー ========== */
+  .__code-trigger {
+    position: fixed; top: 18px; left: 18px; z-index: 9998;
+    background: rgba(20, 20, 20, 0.84); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 11px 22px 11px 16px;
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .__code-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    background: rgba(0, 0, 0, 0.92);
+  }
+  .__code-icon {
+    display: inline-block; width: 26px; height: 22px; line-height: 22px;
+    border-radius: 4px; background: rgba(255,255,255,0.18);
+    text-align: center; font-weight: 700; font-size: 11px;
+    font-family: "SF Mono", "Consolas", monospace;
+  }
+  @media (max-width: 600px) {
+    .__code-trigger { top: 12px; left: 12px; padding: 9px 16px 9px 12px; font-size: 13px; }
+  }
+
+  /* ========== モーダル ========== */
+  .__code-modal {
+    position: fixed; inset: 0; z-index: 10000;
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .__code-modal.__open { display: flex; }
+  .__code-modal-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .__code-modal-inner {
+    position: relative;
+    background: #1e1e1e; color: #e0e0e0;
+    width: 100%; max-width: 920px; max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  }
+  .__code-modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; background: #161616;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    gap: 12px; flex-wrap: wrap;
+  }
+  .__code-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .__code-tab {
+    background: transparent; color: #999;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 9px 16px; border-radius: 4px;
+    font-family: inherit; font-size: 13px; cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .__code-tab:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .__code-tab.__active { background: #c8392c; color: #fff; border-color: #c8392c; }
+  .__code-modal-close {
+    background: transparent; color: #aaa; border: none;
+    width: 36px; height: 36px; font-size: 18px; cursor: pointer;
+    border-radius: 50%; transition: background 0.15s, color 0.15s;
+  }
+  .__code-modal-close:hover { background: rgba(255,255,255,0.10); color: #fff; }
+  .__code-modal-body {
+    flex: 1; overflow: auto;
+    padding: 16px 20px;
+    background: #1e1e1e;
+  }
+  .__code-modal-body pre {
+    margin: 0; padding: 0;
+    color: #e0e0e0;
+    font-family: "SF Mono", "Consolas", "Menlo", monospace;
+    font-size: 12.5px; line-height: 1.7;
+    white-space: pre; word-break: keep-all;
+  }
+  .__code-modal-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; background: #161616;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    gap: 12px;
+  }
+  .__code-hint {
+    font-size: 12.5px; color: #999;
+  }
+  .__code-hint code {
+    background: rgba(255,255,255,0.10); color: #ffc080;
+    padding: 1px 6px; border-radius: 3px;
+    font-family: "SF Mono", monospace; font-size: 11px;
+  }
+  .__code-copy-btn {
+    background: #c8392c; color: #fff;
+    border: none; padding: 10px 20px; border-radius: 4px;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.05em;
+    transition: filter 0.15s, transform 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+  .__code-copy-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .__code-copy-btn.__copied { background: #4a9e7e; }
+  @media (max-width: 600px) {
+    .__code-modal-inner { max-height: 92vh; }
+    .__code-modal-body pre { font-size: 11px; }
+    .__code-hint { display: none; }
+  }
+
+  /* ========== CSSアニメーション ========== */
+  @keyframes __kenBurns {
+    0%   { transform: scale(1.0); }
+    100% { transform: scale(1.10); }
+  }
+  .hero-bg, .hero-image, [class*="hero"] > [class*="bg"] {
+    animation: __kenBurns 24s ease-out infinite alternate;
+  }
+
+  @keyframes __fadeUp {
+    0%   { opacity: 0; transform: translateY(24px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > *, .hero > *:not(.hero-bg):not(.hero-image) {
+    opacity: 0;
+    animation: __fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .hero-inner > *:nth-child(1), .hero > *:nth-of-type(1):not(.hero-bg):not(.hero-image) { animation-delay: 0.1s; }
+  .hero-inner > *:nth-child(2), .hero > *:nth-of-type(2):not(.hero-bg):not(.hero-image) { animation-delay: 0.3s; }
+  .hero-inner > *:nth-child(3), .hero > *:nth-of-type(3):not(.hero-bg):not(.hero-image) { animation-delay: 0.5s; }
+  .hero-inner > *:nth-child(4), .hero > *:nth-of-type(4):not(.hero-bg):not(.hero-image) { animation-delay: 0.7s; }
+  .hero-inner > *:nth-child(5), .hero > *:nth-of-type(5):not(.hero-bg):not(.hero-image) { animation-delay: 0.9s; }
+  .hero-inner > *:nth-child(6) { animation-delay: 1.1s; }
+
+  .__fade-in {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .__fade-in.__visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg, .hero-image, [class*="hero"] > [class*="bg"] { animation: none; }
+    .hero-inner > *, .hero > * { opacity: 1; animation: none; }
+    .__fade-in { opacity: 1; transform: none; transition: none; }
+  }
+
+
+  /* ========== Pixabay クレジット表記 ========== */
+  .__pixabay-credit {
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    color: rgba(0, 0, 0, 0.42);
+    margin: 14px 0 4px;
+    padding: 4px;
+  }
+  .__pixabay-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.25);
+    text-underline-offset: 2px;
+  }
+  .__pixabay-credit a:hover { color: rgba(0, 0, 0, 0.7); }
+
+
+  /* ========== Hero 視認性ブースト ========== */
+  .hero-bg, .hero-image {
+    opacity: 0.22 !important;
+    filter: saturate(0.85) blur(1px);
+  }
+  .hero {
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center,
+                rgba(255,255,255,0.55) 0%,
+                rgba(255,255,255,0.15) 50%,
+                rgba(255,255,255,0) 80%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-inner, .hero > *:not(.hero-bg):not(.hero-image)::after {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-inner .name, .hero-inner h1,
+  .hero-inner .title, .hero-inner h2,
+  .hero-inner .eyebrow, .hero-inner .message,
+  .hero-inner p, .hero-inner .lead {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08),
+                 0 0 18px rgba(255, 255, 255, 0.7);
+  }
+
+
+  /* ========== 著作権表記 ========== */
+  .__copyright {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(0, 0, 0, 0.36);
+    margin: 4px 0 16px;
+    padding: 4px;
+  }
+  .__copyright a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.22);
+  }
+  .__copyright a:hover { color: rgba(0, 0, 0, 0.6); }
+
+</style>
+</head>
+<body>
+
+  <!-- コード取得トリガー（左上） -->
+  <button class="__code-trigger" type="button" onclick="document.getElementById('__code-modal').classList.add('__open');__renderCode('html');" aria-label="このページのコード取得">
+    <span class="__code-icon">&lt;/&gt;</span><span>コード取得</span>
+  </button>
+
+  <!-- コード取得モーダル -->
+  <div class="__code-modal" id="__code-modal" role="dialog" aria-modal="true" aria-label="このページのコード">
+    <div class="__code-modal-overlay" onclick="document.getElementById('__code-modal').classList.remove('__open');"></div>
+    <div class="__code-modal-inner">
+      <div class="__code-modal-header">
+        <div class="__code-tabs">
+          <button type="button" class="__code-tab __active" data-tab="html" onclick="__renderCode('html')">HTML 全体</button>
+          <button type="button" class="__code-tab" data-tab="css" onclick="__renderCode('css')">CSS のみ</button>
+          <button type="button" class="__code-tab" data-tab="root" onclick="__renderCode('root')">配色だけ (:root)</button>
+        </div>
+        <button type="button" class="__code-modal-close" onclick="document.getElementById('__code-modal').classList.remove('__open');" aria-label="閉じる">✕</button>
+      </div>
+      <div class="__code-modal-body">
+        <pre id="__code-display">読み込み中…</pre>
+      </div>
+      <div class="__code-modal-footer">
+        <span class="__code-hint">先頭の <code>:root</code> を書き換えると配色が変わります</span>
+        <button type="button" class="__code-copy-btn" onclick="__copyCode()">📋 クリップボードにコピー</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 閉じるボタン（新タブで開かれたときの戻り口） -->
+  <button class="__close-btn" onclick="(function(){window.close();setTimeout(function(){if(!window.closed){if(history.length>1){history.back()}else{location.href='index.html'}}},120)})()" aria-label="閉じる">
+    <span class="__close-x" aria-hidden="true">✕</span><span class="__close-tx">閉じる</span>
+  </button>
+
+
+  <!-- ============================================================
+       HERO ─ ファーストビュー（屋号・縦書きキャッチ・背景画像）
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-bg" role="presentation"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">SINCE 1905</div>
+      <h1 class="name">旅 館 月 光</h1>
+      <div class="vertical-catch" aria-label="季節を味わう宿">
+        <span>季節を</span><span>味わう宿</span>
+      </div>
+      <p class="message">
+        城崎の山あいに佇む、客室八室の小さな宿。<br>
+        季節の懐石と、源泉かけ流しの湯にて<br>
+        心ゆくまでお寛ぎください。
+      </p>
+      <div class="scroll-cue">▼ SCROLL</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT ─ 紹介文＋写真＋四季のお料理
+  ============================================================ -->
+  <section class="block">
+    <div class="section-label">ABOUT</div>
+    <h2 class="section-title">月 光 に つ い て</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        創業百二十年。<br>
+        城崎温泉の山あいに佇む、<br>
+        客室八室の小さな老舗温泉旅館です。<br><br>
+        季節の素材を活かした懐石料理と、<br>
+        源泉かけ流しの温泉で、<br>
+        心身ともにお寛ぎいただけます。
+      </div>
+      <div class="about-img">
+        <img src="https://pixabay.com/get/gf3c4435209c7c6d957bb83d6753807f9323ed24c583c664c62a5c91a58c24f9a7b6e27c89f4416c89c29cac18b0b87ed82a997ba4be424866df3e419aefc5a9b_640.jpg" alt="月光の館内">
+      </div>
+    </div>
+
+    <!-- 四季のお料理 -->
+    <div class="seasons">
+      <div class="season">
+        <div class="season-kanji">春</div>
+        <div class="season-name">SPRING</div>
+        <div class="season-desc">山菜と桜鯛</div>
+      </div>
+      <div class="season">
+        <div class="season-kanji">夏</div>
+        <div class="season-name">SUMMER</div>
+        <div class="season-desc">鮎と冷やし鉢</div>
+      </div>
+      <div class="season">
+        <div class="season-kanji">秋</div>
+        <div class="season-name">AUTUMN</div>
+        <div class="season-desc">松茸と栗</div>
+      </div>
+      <div class="season">
+        <div class="season-kanji">冬</div>
+        <div class="season-name">WINTER</div>
+        <div class="season-desc">蟹と鴨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICE ─ 提供サービス3つ（壱・弐・参）
+  ============================================================ -->
+  <section class="block">
+    <div class="section-label">SERVICE</div>
+    <h2 class="section-title">お も て な し</h2>
+    <div class="services">
+      <div class="service-card">
+        <div class="service-num">壱</div>
+        <div class="service-name">宿　泊</div>
+        <p class="service-desc">1泊2食付・全室源泉かけ流し。城崎の風情と山里の静けさを。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">弐</div>
+        <div class="service-name">お料理</div>
+        <p class="service-desc">季節の懐石。昼食コースのみのご利用も承っております。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">参</div>
+        <div class="service-name">日帰り温泉</div>
+        <p class="service-desc">12:00 - 15:00受付。お一人さま日帰り入浴を承ります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY ─ 写真ギャラリー
+       画像は picsum.photos のランダム実画像。
+       自社写真に差し替える場合は src を変更してください。
+  ============================================================ -->
+  <section class="block">
+    <div class="section-label">GALLERY</div>
+    <h2 class="section-title">月 光 の 風 景</h2>
+    <div class="gallery">
+      <div class="gallery-item"><img src="https://pixabay.com/get/gccbc06e134ddf77df902051ee4555817d05f3b2586911c3736585156373e06cb6c2c81865964aba1bd9e2c274214738d_640.jpg" alt="月光の風景 1"></div>
+      <div class="gallery-item"><img src="https://pixabay.com/get/g338ecad564ddfb26d04232ab4caa2abbcc3edd98abd6b3c459bbb473b2b004e715177df4d64e9b399b06eb4c1bbd25f5e3f9860aab54962df5bdbb24e0201a84_640.jpg" alt="月光の風景 2"></div>
+      <div class="gallery-item"><img src="https://pixabay.com/get/g054eda536dd0ae6835af921030ace14d505544388e3f2186e47b672d41fb1873b6ae36562725debabff486da37ae4b8d9a87c061243975a953db80c06dbf48d0_640.jpg" alt="月光の風景 3"></div>
+      <div class="gallery-item"><img src="https://pixabay.com/get/g0bc9a8deed3ae895e65bf9031db9245b476f2740e148294749134e4a701a16d656b7018499b3a52086d7ae77bd342201ead59bd0ca4007864bf1f22bb95ea3d5_640.jpg" alt="月光の風景 4"></div>
+      <div class="gallery-item"><img src="https://pixabay.com/get/g2a074bedc230f54cf582cf41f76bee110e4948067cd3f0687b28d8b2d8cce1ce239a67b629610c84b14df37c11a25e248222df060c92dd94ea64d8365c0e1103_640.jpg" alt="月光の風景 5"></div>
+      <div class="gallery-item"><img src="https://pixabay.com/get/g6083d9f6ce8d91889429009c03aaa685e8e4126de3e07a3f5302b1cc1deb9717ce91a34b22434f304960e4d6afbed4f4bfb5de3f685ca8e733901121a98d0b61_640.jpg" alt="月光の風景 6"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT ─ 営業時間・連絡先
+  ============================================================ -->
+  <section class="block">
+    <div class="section-label">CONTACT</div>
+    <h2 class="section-title">ご 予 約 ・ お 問 い 合 わ せ</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>営  業  案  内</h3>
+        <dl>
+          <dt>チェックイン</dt><dd>15:00</dd>
+          <dt>チェックアウト</dt><dd>10:00</dd>
+          <dt>営業期間</dt><dd>通年営業</dd>
+        </dl>
+      </div>
+      <div class="contact-card">
+        <h3>宿  の  ご  案  内</h3>
+        <dl>
+          <dt>住所</dt><dd>〒669-6101<br>兵庫県豊岡市城崎町〇〇1-2-3</dd>
+          <dt>電話</dt><dd><a href="tel:0796123456">0796-12-3456</a></dd>
+          <dt>メール</dt><dd><a href="mailto:info@gekkou-ryokan.jp">info@gekkou-ryokan.jp</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer>― 旅 館 月 光  ・  Since 1905 ―
+  <p class="__pixabay-credit">画像提供: <a href="https://pixabay.com/" target="_blank" rel="noopener noreferrer">Pixabay</a></p>
+  <p class="__copyright">© 2026 有限会社アートソウル ／ <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+</footer>
+
+  <!-- スマホで画面下に常駐するCTA（墨色背景に金縁） -->
+  <a class="cta-bar" href="tel:0796123456">ご 予 約 ・ お 問 い 合 わ せ</a>
+
+
+<script>
+(function() {
+  let __cache = null;
+
+  async function __fetchPage() {
+    try {
+      const res = await fetch(window.location.href, { cache: 'no-store' });
+      return await res.text();
+    } catch (e) {
+      return '<!-- 取得エラー: ' + e.message + ' -->';
+    }
+  }
+
+  async function __getContent() {
+    if (!__cache) __cache = await __fetchPage();
+    return __cache;
+  }
+
+  window.__renderCode = async function(tab) {
+    const display = document.getElementById('__code-display');
+    if (!display) return;
+    const tabs = document.querySelectorAll('.__code-tab');
+    tabs.forEach(t => t.classList.toggle('__active', t.dataset.tab === tab));
+    display.textContent = '読み込み中…';
+
+    const fullText = await __getContent();
+    let text = '';
+
+    if (tab === 'html') {
+      text = fullText;
+    } else if (tab === 'css') {
+      const matches = fullText.match(/<style[^>]*>([\s\S]*?)<\/style>/g);
+      if (matches) {
+        text = matches.map(s => s.replace(/<\/?style[^>]*>/g, '').trim())
+                      .join('\n\n/* ===== */\n\n');
+      } else {
+        text = '/* <style> ブロックが見つかりません */';
+      }
+    } else if (tab === 'root') {
+      const m = fullText.match(/:root\s*\{[\s\S]*?\n\s*\}/);
+      text = m ? m[0] : '/* :root が見つかりません */';
+    }
+    display.textContent = text;
+  };
+
+  window.__copyCode = function() {
+    const text = document.getElementById('__code-display').textContent;
+    const btn = document.querySelector('.__code-copy-btn');
+
+    function fallbackCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function onSuccess() {
+      const orig = btn.textContent;
+      btn.textContent = '✓ コピーしました';
+      btn.classList.add('__copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('__copied');
+      }, 1800);
+    }
+
+    if (navigator.clipboard && document.hasFocus()) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+        if (fallbackCopy(text)) onSuccess();
+        else alert('コピーに失敗しました。手動で選択してください。');
+      });
+    } else {
+      if (fallbackCopy(text)) onSuccess();
+      else alert('コピーに失敗しました。手動で選択してください。');
+    }
+  };
+
+  // ESCで閉じる
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      const m = document.getElementById('__code-modal');
+      if (m) m.classList.remove('__open');
+    }
+  });
+
+  // スクロールフェードイン
+  document.addEventListener('DOMContentLoaded', () => {
+    const targets = document.querySelectorAll(
+      'section.block, .about-grid, .services, .gallery, .contact-grid, .service-card, .gallery-item'
+    );
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('__visible', '__fade-in'));
+      return;
+    }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('__visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => {
+      el.classList.add('__fade-in');
+      obs.observe(el);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

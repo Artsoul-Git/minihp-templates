@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミニホームページ・テンプレート集 ― 10種＋配色ガイド</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --text-soft: #555;
+    --bg: #fafaf7;
+    --line: #d8d4c8;
+    --accent: #c8392c;
+    --card-bg: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.85;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 60px 24px; }
+
+  /* ========== ヘッダ ========== */
+  header.intro { text-align: center; margin-bottom: 56px; }
+  header.intro .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: 0.5em;
+    color: var(--accent);
+    border-top: 1px solid var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding: 6px 24px; margin-bottom: 24px;
+  }
+  header.intro h1 {
+    font-family: "Yu Mincho", serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 300; letter-spacing: 0.1em; margin-bottom: 18px;
+  }
+  header.intro .lead {
+    font-size: 16px; color: var(--text-soft);
+    max-width: 720px; margin: 0 auto; line-height: 2;
+  }
+
+  /* ========== 使い方ステップ ========== */
+  .howto {
+    background: #fff; border: 1px solid var(--line); border-radius: 4px;
+    padding: 28px 32px; margin-bottom: 48px;
+  }
+  .howto h2 {
+    font-size: 14px; letter-spacing: 0.3em; color: var(--accent);
+    text-align: center; margin-bottom: 20px;
+  }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .step-item {
+    text-align: center; padding: 16px 12px;
+    border-right: 1px dashed var(--line);
+  }
+  .step-item:last-child { border-right: none; }
+  .step-no {
+    display: inline-block; width: 32px; height: 32px; line-height: 32px;
+    background: var(--accent); color: #fff; border-radius: 50%;
+    font-family: serif; font-size: 14px; margin-bottom: 10px;
+  }
+  .step-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-desc { font-size: 12px; color: var(--text-soft); line-height: 1.6; }
+
+  /* ========== ガイドリンク ========== */
+  .guide-banner {
+    background: linear-gradient(135deg, #2d2418 0%, #4a3a26 100%);
+    color: #fff; border-radius: 4px; padding: 24px 28px; margin-bottom: 40px;
+    display: flex; gap: 24px; align-items: center; justify-content: space-between;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .guide-banner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+  }
+  .guide-banner .gb-text { flex: 1; }
+  .guide-banner .gb-label {
+    font-size: 11px; letter-spacing: 0.4em; color: #f4c430; margin-bottom: 6px;
+  }
+  .guide-banner h3 {
+    font-family: "Yu Mincho", serif; font-size: 22px; font-weight: 400;
+    letter-spacing: 0.1em; margin-bottom: 4px;
+  }
+  .guide-banner p { font-size: 13px; color: #c8b894; }
+  .guide-banner .arrow { font-size: 28px; }
+
+  /* ========== テンプレ一覧 ========== */
+  .section-label {
+    text-align: center; font-size: 12px; letter-spacing: 0.5em;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .section-title {
+    text-align: center; font-family: "Yu Mincho", serif;
+    font-size: clamp(22px, 4vw, 30px); font-weight: 400;
+    letter-spacing: 0.15em; margin-bottom: 32px;
+  }
+
+  .templates {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .tpl-card {
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 4px;
+    overflow: hidden; text-decoration: none; color: inherit;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .tpl-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.10);
+  }
+  .tpl-strip {
+    display: flex; height: 8px;
+  }
+  .tpl-strip span { flex: 1; }
+  .tpl-thumb {
+    aspect-ratio: 4 / 3; overflow: hidden;
+    background: #eee;
+  }
+  .tpl-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .tpl-card:hover .tpl-thumb img { transform: scale(1.08); }
+  .tpl-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+  .tpl-no {
+    font-size: 11px; color: var(--accent); letter-spacing: 0.3em; margin-bottom: 4px;
+  }
+  .tpl-name {
+    font-size: 19px; font-weight: 600; letter-spacing: 0.08em;
+    margin-bottom: 8px; line-height: 1.4;
+  }
+  .tpl-concept {
+    font-size: 13px; color: var(--text-soft); margin-bottom: 12px; line-height: 1.7;
+  }
+  .tpl-use {
+    font-size: 12px; color: var(--text-soft); padding-top: 12px;
+    border-top: 1px dashed var(--line); margin-top: auto;
+  }
+  .tpl-use strong {
+    display: block; color: var(--accent); font-size: 10px;
+    letter-spacing: 0.3em; margin-bottom: 4px;
+  }
+
+  /* ========== フッタ ========== */
+  footer {
+    margin-top: 64px; text-align: center; padding: 32px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12px; letter-spacing: 0.3em; color: var(--text-soft);
+  }
+
+  @media (max-width: 720px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .step-item { border-right: none; border-bottom: 1px dashed var(--line); padding-bottom: 16px; }
+    .step-item:nth-last-child(-n+2) { border-bottom: none; }
+    .step-item:nth-child(2n) { border-right: none; }
+    .guide-banner { flex-direction: column; text-align: center; gap: 12px; }
+  }
+
+  /* ========== Pixabay クレジット表記 ========== */
+  .__pixabay-credit {
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    color: rgba(0, 0, 0, 0.42);
+    margin: 14px 0 4px;
+    padding: 4px;
+  }
+  .__pixabay-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.25);
+    text-underline-offset: 2px;
+  }
+  .__pixabay-credit a:hover { color: rgba(0, 0, 0, 0.7); }
+
+
+  /* ========== 著作権表記 ========== */
+  .__copyright {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(0, 0, 0, 0.36);
+    margin: 4px 0 16px;
+    padding: 4px;
+  }
+  .__copyright a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.22);
+  }
+  .__copyright a:hover { color: rgba(0, 0, 0, 0.6); }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ========== ヘッダ ========== -->
+  <header class="intro">
+    <div class="eyebrow">MINI HOMEPAGE TEMPLATES</div>
+    <h1>ミニホームページ・テンプレート集</h1>
+    <p class="lead">
+      ショップ紹介・自己紹介ページ用の<strong>業種別10テンプレ</strong>。<br>
+      :rootのCSS変数を書き換えるだけで、自分用にアレンジできます。<br>
+      画像はLoremFlickr（業種タグ指定のFlickr CC画像）を暫定使用。自社写真や著作権フリーの画像に差し替えてご活用ください。
+    </p>
+  </header>
+
+  <!-- ========== 使い方ステップ ========== -->
+  <div class="howto">
+    <h2>USAGE ─ 4ステップで自分用に</h2>
+    <div class="steps">
+      <div class="step-item">
+        <div class="step-no">1</div>
+        <div class="step-title">テンプレを選ぶ</div>
+        <div class="step-desc">業種・雰囲気に合う1枚を下から</div>
+      </div>
+      <div class="step-item">
+        <div class="step-no">2</div>
+        <div class="step-title">テキストを書き換える</div>
+        <div class="step-desc">屋号・キャッチ・連絡先を上書き</div>
+      </div>
+      <div class="step-item">
+        <div class="step-no">3</div>
+        <div class="step-title">配色を微調整</div>
+        <div class="step-desc">:root のHEX値を変えるだけ</div>
+      </div>
+      <div class="step-item">
+        <div class="step-no">4</div>
+        <div class="step-title">画像を差し替える</div>
+        <div class="step-desc">自社写真 or フリー素材で</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ガイドバナー ========== -->
+  <a class="guide-banner" target="_blank" rel="noopener" href="color-guide.html">
+    <div class="gb-text">
+      <div class="gb-label">COLOR ARRANGE GUIDE</div>
+      <h3>配色アレンジ・ガイド</h3>
+      <p>3色配色の理論 ／ 4つのアレンジ手法 ／ 別業種への入れ替え実例</p>
+    </div>
+    <div class="arrow">→</div>
+  </a>
+
+  <!-- ========== テンプレ一覧 ========== -->
+  <div class="section-label">TEMPLATES</div>
+  <h2 class="section-title">10種のテンプレート</h2>
+
+  <div class="templates">
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-01-warm.html">
+      <div class="tpl-strip">
+        <span style="background:#f7f1e6"></span>
+        <span style="background:#ece0c8"></span>
+        <span style="background:#a8703a"></span>
+        <span style="background:#7a4f23"></span>
+        <span style="background:#2d2418"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/gf044e946d29e574b2405c153badecb18addd8513a7820ade3e1491c01a3d31b5e64bc3b3a3573e1e9889cec471ccdb3d82b06026866dfe44c4ffb7e3f70cfa7b_640.jpg" alt="WARM"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">01 / WARM</div>
+        <div class="tpl-name">温かいベージュ</div>
+        <p class="tpl-concept">温かく、人柄が伝わる。地域に根ざした事業者向け</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          町の電器屋・本屋・町工場・人情派士業
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-02-mono.html">
+      <div class="tpl-strip">
+        <span style="background:#fafafa"></span>
+        <span style="background:#f0f0f0"></span>
+        <span style="background:#4a4a4a"></span>
+        <span style="background:#1a1a1a"></span>
+        <span style="background:#c8392c"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/gd59cf92b5057d609316ef5dd2c35394e053f72b71b230b0a36bac94f72426ebcb56b2b4c2d967f453a1f60df459a26ad3a6babf34710da6d65b158f805c6761f_640.jpg" alt="MONO"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">02 / MONO</div>
+        <div class="tpl-name">モノクロモダン</div>
+        <p class="tpl-concept">クールで洗練、実力で語る。余白で品格を出す</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          弁護士・税理士・建築事務所・写真家
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-03-fresh.html">
+      <div class="tpl-strip">
+        <span style="background:#e8f4f8"></span>
+        <span style="background:#a8c8e0"></span>
+        <span style="background:#7fc9a8"></span>
+        <span style="background:#1a3a5c"></span>
+        <span style="background:#ffffff"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/gc058d975bfc18fd9d3420570ea10b67e60098933d69e9a200b3da4767557c6835e0dfcfae8e0f9d272f9526e92645c3f68b2294d783169f23d73b1ee71346cdc_640.jpg" alt="FRESH"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">03 / FRESH</div>
+        <div class="tpl-name">爽やかクリーン</div>
+        <p class="tpl-concept">清潔感、安心感、誰でも入りやすい</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          歯科・整体・ヨガ・カフェ・ペットサロン
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-04-blossom.html">
+      <div class="tpl-strip">
+        <span style="background:#f4e4e1"></span>
+        <span style="background:#fff8f5"></span>
+        <span style="background:#c97b6e"></span>
+        <span style="background:#8a7565"></span>
+        <span style="background:#9a9560"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/geb46d15a4fad3054aed25425c33c8bd306013b6314afcc0bbf9cdbf8cefdadf5235a6f740aff703494043b8cee8fedd1866e2a0f3e20e6f45edc8dd683cf2e5e_640.jpg" alt="BLOSSOM"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">04 / BLOSSOM</div>
+        <div class="tpl-name">優雅な花</div>
+        <p class="tpl-concept">優雅、柔らかい、贈り物のような世界観</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          美容室・ネイル・エステ・花屋・パティスリー
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-05-industrial.html">
+      <div class="tpl-strip">
+        <span style="background:#e8e6e0"></span>
+        <span style="background:#d4d2cc"></span>
+        <span style="background:#f4c430"></span>
+        <span style="background:#3a3a3a"></span>
+        <span style="background:#1a1a1a"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/gf8a1be29e3546683ca18711ba79fa43cf723d4ad701d3b3b555804c1649f36753b43a3ac5d49542a050c9a6f00425b583ae3af2414d73c1b2d62811ac21d7a2c_640.jpg" alt="INDUSTRIAL"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">05 / INDUSTRIAL</div>
+        <div class="tpl-name">無骨な職人</div>
+        <p class="tpl-concept">信頼の手仕事、何十年の経験、現場の力強さ</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          工務店・職人・町工場・自動車整備
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-06-nature.html">
+      <div class="tpl-strip">
+        <span style="background:#f5f1e8"></span>
+        <span style="background:#588157"></span>
+        <span style="background:#3a5a40"></span>
+        <span style="background:#2d3a2c"></span>
+        <span style="background:#e76f51"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/g9a32e783e3667433a868666c8728f8faf5dd8638536c13f590e6c9834520edbf4cb06cc2c97eba66b082b392db93d3fb0f311a7f218fba9e2181595efd4f4d53_640.jpg" alt="NATURE"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">06 / NATURE</div>
+        <div class="tpl-name">土と緑のオーガニック</div>
+        <p class="tpl-concept">土と緑、手作りの温もり、季節を感じる</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          オーガニック・農園・自然食・ハーブ屋
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-07-luxe.html">
+      <div class="tpl-strip">
+        <span style="background:#0a0a0a"></span>
+        <span style="background:#1a1a1a"></span>
+        <span style="background:#d4af37"></span>
+        <span style="background:#722f37"></span>
+        <span style="background:#f5f5f5"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/g55e71b4df955dd6a514fa986ee686bc4e4d10869066fa1c7bac756dfdb122879aa2aed5eb3f66580bd50bf79d09f57d079f38b3908ca8f083414b86161072fe5_640.jpg" alt="LUXE"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">07 / LUXE</div>
+        <div class="tpl-name">漆黒と金の高級感</div>
+        <p class="tpl-concept">静謐、夜の佇まい、選ばれた人だけが知る世界</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          高級バー・ジュエリー・高級レストラン
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-08-pop.html">
+      <div class="tpl-strip">
+        <span style="background:#fef3c7"></span>
+        <span style="background:#ec4899"></span>
+        <span style="background:#06b6d4"></span>
+        <span style="background:#fbbf24"></span>
+        <span style="background:#1f2937"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/gfe3ec86aa08355a86e6b8c8f8697df6762c4bbe8ab81027329b34e257b2b61e036d5ef367c8ea0512f1f1f3c4ce53066cec8cce82d3d322d9c0f2ffb151c1e1b_640.jpg" alt="POP"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">08 / POP</div>
+        <div class="tpl-name">明るく楽しいポップ</div>
+        <p class="tpl-concept">明るく元気、子供と大人が一緒に楽しめる</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          キッズ教室・玩具店・イベント企画
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-09-tech.html">
+      <div class="tpl-strip">
+        <span style="background:#f8fafc"></span>
+        <span style="background:#e2e8f0"></span>
+        <span style="background:#22d3ee"></span>
+        <span style="background:#a78bfa"></span>
+        <span style="background:#0f172a"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/gf5398b583383b4a109f711edd263a85d25a9a8ae62ddf750e799f881b0709939ad9738d3e167974d072e4e677ec1a1731668c8cd32312999978390772c40c8a8_640.jpg" alt="TECH"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">09 / TECH</div>
+        <div class="tpl-name">先進的なスタートアップ</div>
+        <p class="tpl-concept">先進的、クリーン、データドリブン、グローバル</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          IT・スタートアップ・SaaS・DXコンサル
+        </div>
+      </div>
+    </a>
+
+    <a class="tpl-card" target="_blank" rel="noopener" href="template-10-wafu.html">
+      <div class="tpl-strip">
+        <span style="background:#f4ecd8"></span>
+        <span style="background:#e8dcc0"></span>
+        <span style="background:#b7282e"></span>
+        <span style="background:#2d4a3e"></span>
+        <span style="background:#b8860b"></span>
+      </div>
+      <div class="tpl-thumb"><img src="https://pixabay.com/get/g7f6bbff1be5c94420e75584ca150bdd3ed419a7c17b7e09d402cc83447fa0ed93c6212da5d700012ebaf2bb1006df07ef59484ae52f526a13cc56768d8f27bdd_640.jpg" alt="WAFU"></div>
+      <div class="tpl-body">
+        <div class="tpl-no">10 / WAFU</div>
+        <div class="tpl-name">和の伝統美</div>
+        <p class="tpl-concept">季節を味わう、静謐、伝統美、おもてなしの心</p>
+        <div class="tpl-use">
+          <strong>FOR</strong>
+          和食・旅館・温泉・茶道教室・呉服店
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    ― Mini Homepage Templates ― Generated with Claude Code ―
+  
+  <p class="__pixabay-credit">画像提供: <a href="https://pixabay.com/" target="_blank" rel="noopener noreferrer">Pixabay</a></p>
+  <p class="__copyright">© 2026 有限会社アートソウル ／ <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+</footer>
+
+</div>
+
+</body>
+</html>

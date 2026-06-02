@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配色アレンジガイド ― ミニホームページ・テンプレート集</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --text-soft: #555;
+    --bg: #fafaf7;
+    --line: #d8d4c8;
+    --accent: #c8392c;
+    --accent-soft: #f0e1de;
+    --code-bg: #1e1e1e;
+    --code-fg: #e0e0e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.85;
+    font-size: 16px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 60px 24px; }
+
+  /* ========== 閉じるボタン ========== */
+  .__close-btn {
+    position: fixed; top: 18px; right: 18px; z-index: 9999;
+    background: rgba(255, 255, 255, 0.92);
+    color: #222;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 999px;
+    padding: 11px 22px 11px 20px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    backdrop-filter: blur(14px);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .__close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    background: #fff;
+  }
+  .__close-btn .__close-x {
+    display: inline-block;
+    width: 22px; height: 22px; line-height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.08);
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  @media (max-width: 600px) {
+    .__close-btn { top: 12px; right: 12px; padding: 9px 16px 9px 14px; font-size: 13px; }
+  }
+
+  /* ========== ヘッダ ========== */
+  header.intro { text-align: center; margin-bottom: 60px; }
+  header.intro .eyebrow {
+    display: inline-block; font-size: 13px; letter-spacing: 0.5em;
+    color: var(--accent); border-top: 1px solid var(--accent);
+    border-bottom: 1px solid var(--accent); padding: 6px 24px; margin-bottom: 24px;
+  }
+  header.intro h1 {
+    font-family: "Yu Mincho", serif; font-size: clamp(32px, 5.5vw, 52px);
+    font-weight: 300; letter-spacing: 0.1em; line-height: 1.4; margin-bottom: 18px;
+  }
+  header.intro .lead {
+    font-size: 17px; color: var(--text-soft); max-width: 680px; margin: 0 auto;
+    line-height: 2;
+  }
+
+  /* ========== セクション ========== */
+  section.chapter {
+    background: #fff; border: 1px solid var(--line); border-radius: 4px;
+    padding: 44px 38px; margin-bottom: 36px;
+  }
+  section.chapter .ch-no {
+    display: inline-block; font-family: "Yu Mincho", serif; font-size: 15px;
+    color: var(--accent); letter-spacing: 0.3em; margin-bottom: 8px;
+  }
+  section.chapter h2 {
+    font-family: "Yu Mincho", serif; font-size: clamp(22px, 4vw, 30px);
+    font-weight: 400; letter-spacing: 0.1em; margin-bottom: 14px; line-height: 1.5;
+  }
+  section.chapter .ch-lead {
+    color: var(--text-soft); font-size: 16px; margin-bottom: 32px;
+    padding-bottom: 22px; border-bottom: 1px dashed var(--line);
+    line-height: 1.9;
+  }
+
+  /* ========== パレットカード ========== */
+  .palettes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .palette-card {
+    border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+    background: #fff;
+  }
+  .palette-strip { display: flex; height: 86px; }
+  .palette-strip span {
+    flex: 1; position: relative; cursor: pointer;
+    transition: filter 0.15s, transform 0.1s, box-shadow 0.15s;
+  }
+  .palette-strip span:hover { filter: brightness(1.06); }
+  .palette-strip span:active { transform: scale(0.96); }
+  .palette-strip span.__hex-copied {
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85),
+                inset 0 0 0 5px rgba(0, 0, 0, 0.25);
+  }
+  .palette-strip span::after {
+    content: attr(data-hex);
+    position: absolute; bottom: 6px; left: 6px; right: 6px;
+    font-size: 11px; font-family: monospace;
+    background: rgba(255,255,255,0.92); padding: 3px 4px; border-radius: 2px;
+    text-align: center; color: #222; letter-spacing: 0.05em;
+    opacity: 0; transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .palette-strip:hover span::after,
+  .palette-strip span:hover::after { opacity: 1; }
+  .palette-strip span.__hex-copied::after {
+    content: "✓ コピー";
+    opacity: 1;
+    background: #4a9e7e; color: #fff;
+    font-weight: 600;
+  }
+  .palette-body { padding: 18px 20px; }
+  .palette-no {
+    display: inline-block; font-size: 12px; color: var(--accent);
+    letter-spacing: 0.3em; margin-bottom: 4px;
+  }
+  .palette-name {
+    font-size: 18px; font-weight: 600; letter-spacing: 0.08em; margin-bottom: 6px;
+  }
+  .palette-use {
+    font-size: 13px; color: var(--text-soft); line-height: 1.7; margin-bottom: 12px;
+  }
+
+  /* ========== CSSコードブロック（共通details） ========== */
+  details.css-block { border-top: 1px dashed var(--line); }
+  details.css-block summary {
+    list-style: none; cursor: pointer; padding: 12px 20px;
+    background: #faf8f3; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.1em; color: var(--accent);
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.2s;
+  }
+  details.css-block summary::-webkit-details-marker { display: none; }
+  details.css-block summary:hover { background: #f5f1ea; }
+  details.css-block summary::after {
+    content: "▼"; font-size: 11px; transition: transform 0.2s;
+  }
+  details.css-block[open] summary::after { transform: rotate(180deg); }
+
+  details.css-block .css-wrap {
+    background: var(--code-bg); padding: 18px 20px 14px;
+  }
+  details.css-block pre {
+    margin: 0; padding: 0;
+    color: var(--code-fg);
+    font-family: "SF Mono", "Consolas", "Menlo", monospace;
+    font-size: 13.5px; line-height: 1.85;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  details.css-block .copy-row {
+    display: flex; justify-content: flex-end; margin-top: 12px; gap: 8px;
+  }
+  .copy-btn {
+    background: var(--accent); color: #fff; border: none;
+    padding: 10px 18px; border-radius: 3px;
+    font-size: 13px; letter-spacing: 0.15em; cursor: pointer;
+    font-family: inherit; font-weight: 600;
+    transition: filter 0.2s, transform 0.1s;
+  }
+  .copy-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .copy-btn:active { transform: translateY(0); }
+  .copy-btn.copied { background: #4a9e7e; }
+
+  /* ========== 3色配色の理論 ========== */
+  .ratio-bar {
+    display: flex; height: 66px; border-radius: 4px; overflow: hidden;
+    margin: 26px 0 14px; border: 1px solid var(--line);
+  }
+  .ratio-bar div {
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.1em;
+  }
+  .ratio-bar .r70 { background: #a8703a; flex: 70; }
+  .ratio-bar .r25 { background: #6b5d44; flex: 25; }
+  .ratio-bar .r5 { background: #c8392c; flex: 5; }
+
+  .ratio-table {
+    width: 100%; border-collapse: collapse; margin-top: 18px;
+    font-size: 15px;
+  }
+  .ratio-table th, .ratio-table td {
+    border: 1px solid var(--line); padding: 13px 15px; text-align: left; vertical-align: top;
+  }
+  .ratio-table th {
+    background: #f5f1ea; width: 20%; letter-spacing: 0.1em; font-weight: 600;
+  }
+  .ratio-table .swatch {
+    display: inline-block; width: 17px; height: 17px;
+    border-radius: 2px; vertical-align: middle; margin-right: 7px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  /* ========== アレンジ4手法 ========== */
+  .arrange-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .arrange-card {
+    border: 1px solid var(--line); border-radius: 4px;
+    background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .arrange-card .arrange-body {
+    padding: 26px;
+  }
+  .arrange-card h3 {
+    font-size: 17px; font-weight: 600; letter-spacing: 0.1em;
+    margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .arrange-card h3 .step {
+    width: 30px; height: 30px; background: var(--accent); color: #fff;
+    font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-family: serif;
+  }
+  .arrange-card .desc {
+    font-size: 14.5px; color: var(--text-soft); margin-bottom: 16px; line-height: 1.85;
+  }
+  .arrange-card .demo {
+    display: flex; gap: 6px; height: 40px; border-radius: 3px; overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .arrange-card .demo span { flex: 1; }
+  .arrange-card .ex {
+    font-size: 12.5px; color: var(--text-soft);
+    font-family: monospace; padding: 9px 12px; background: #f5f1ea; border-radius: 3px;
+  }
+
+  /* ========== CSS変数編集ガイド (CHAPTER 04) ========== */
+  .code-box {
+    background: var(--code-bg); border-radius: 4px;
+    padding: 24px 28px; margin: 18px 0;
+    overflow-x: auto;
+  }
+  .code-box pre {
+    margin: 0;
+    color: var(--code-fg);
+    font-family: "SF Mono", "Consolas", "Menlo", monospace;
+    font-size: 14px; line-height: 2;
+    white-space: pre;
+  }
+  .code-box .key { color: #9cdcfe; }
+  .code-box .val { color: #ce9178; }
+  .code-box .com { color: #6a9955; font-style: italic; }
+  .code-box .sel { color: #d7ba7d; }
+  .code-box .punc { color: #d4d4d4; }
+  .code-box .copy-row {
+    display: flex; justify-content: flex-end; margin-top: 14px;
+  }
+
+  /* ========== 実例 ========== */
+  .swap-block { margin-bottom: 36px; }
+  .swap-block:last-child { margin-bottom: 0; }
+  .swap-block h3 {
+    font-size: 17px; letter-spacing: 0.1em; margin-bottom: 14px;
+    padding-left: 12px; border-left: 4px solid var(--accent);
+  }
+  .swap-row {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px;
+    align-items: center; margin: 16px 0;
+  }
+  .swap-card {
+    border: 1px solid var(--line); border-radius: 4px; padding: 22px;
+    background: #fff;
+  }
+  .swap-card .label {
+    font-size: 12px; color: var(--accent); letter-spacing: 0.3em; margin-bottom: 8px;
+  }
+  .swap-card .title { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .swap-card .strip { display: flex; height: 30px; border-radius: 3px; overflow: hidden; }
+  .swap-card .strip span { flex: 1; }
+  .swap-arrow {
+    font-size: 28px; color: var(--accent); text-align: center;
+  }
+  .swap-tip {
+    font-size: 14px; color: var(--text-soft); margin-top: 12px;
+    line-height: 1.8; padding: 14px 16px; background: var(--accent-soft);
+    border-left: 3px solid var(--accent); border-radius: 0 3px 3px 0;
+  }
+  .swap-css-wrap { margin-top: 14px; }
+
+  /* ========== TIPS ========== */
+  ul.tips { list-style: none; padding: 0; margin-top: 18px; }
+  ul.tips li {
+    padding: 11px 0 11px 30px; position: relative;
+    font-size: 14.5px; line-height: 1.85; border-bottom: 1px dotted var(--line);
+  }
+  ul.tips li:last-child { border-bottom: none; }
+  ul.tips li::before {
+    content: "✓"; position: absolute; left: 6px;
+    color: var(--accent); font-weight: bold;
+  }
+
+  /* ========== トースト通知 ========== */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #2d4a3e; color: #fff; padding: 14px 24px; border-radius: 4px;
+    font-size: 14.5px; letter-spacing: 0.1em;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    opacity: 0; transition: opacity 0.3s, transform 0.3s;
+    z-index: 1000; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ========== フッタ ========== */
+  footer {
+    text-align: center; padding: 40px 0 20px; color: var(--text-soft);
+    font-size: 13px; letter-spacing: 0.3em;
+  }
+  footer a {
+    color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 700px) {
+    .palettes { grid-template-columns: 1fr; }
+    .arrange-grid { grid-template-columns: 1fr; }
+    .swap-row { grid-template-columns: 1fr; }
+    .swap-arrow { transform: rotate(90deg); }
+    section.chapter { padding: 32px 24px; }
+    .code-box pre { font-size: 12.5px; }
+  }
+
+  /* ========== Pixabay クレジット表記 ========== */
+  .__pixabay-credit {
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+    color: rgba(0, 0, 0, 0.42);
+    margin: 14px 0 4px;
+    padding: 4px;
+  }
+  .__pixabay-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.25);
+    text-underline-offset: 2px;
+  }
+  .__pixabay-credit a:hover { color: rgba(0, 0, 0, 0.7); }
+
+
+  /* ========== 著作権表記 ========== */
+  .__copyright {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(0, 0, 0, 0.36);
+    margin: 4px 0 16px;
+    padding: 4px;
+  }
+  .__copyright a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.22);
+  }
+  .__copyright a:hover { color: rgba(0, 0, 0, 0.6); }
+
+</style>
+</head>
+<body>
+
+<button class="__close-btn" onclick="(function(){window.close();setTimeout(function(){if(!window.closed){if(history.length>1){history.back()}else{location.href='index.html'}}},120)})()" aria-label="閉じる">
+  <span class="__close-x" aria-hidden="true">✕</span>
+  <span>閉じる</span>
+</button>
+
+<div class="wrap">
+
+  <!-- ========== イントロ ========== -->
+  <header class="intro">
+    <div class="eyebrow">COLOR ARRANGE GUIDE</div>
+    <h1>配色アレンジ・ガイド</h1>
+    <p class="lead">
+      10種のテンプレを「自分のお店」「自分のサービス」用に育てるための、<br>
+      配色の選び方・組み合わせ方・アレンジ方法をまとめました。
+    </p>
+  </header>
+
+  <!-- ========== 章1 パレット一覧 ========== -->
+  <section class="chapter">
+    <span class="ch-no">CHAPTER 01</span>
+    <h2>20種の配色パレット</h2>
+    <p class="ch-lead">
+      テンプレ標準10種＋拡張10種で計20パレット。「📋 CSSを取得」を開くと、そのまま使える <code>:root</code> ブロックが出ます。コピーして、自分のテンプレ先頭にある <code>:root { … }</code> と差し替えてください。色の上にマウスを乗せるとHEX値が見えます。
+    </p>
+
+    <div class="palettes">
+
+      <!-- 01 WARM -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f7f1e6" data-hex="#f7f1e6"></span>
+          <span style="background:#ece0c8" data-hex="#ece0c8"></span>
+          <span style="background:#a8703a" data-hex="#a8703a"></span>
+          <span style="background:#7a4f23" data-hex="#7a4f23"></span>
+          <span style="background:#2d2418" data-hex="#2d2418"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">01 WARM</div>
+          <div class="palette-name">温かいベージュ × テラコッタ</div>
+          <div class="palette-use">町の電器屋・本屋・町工場・人情派士業</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-01">:root {
+  --bg-base:    #f7f1e6;
+  --bg-soft:    #ece0c8;
+  --bg-deep:    #e0d0a8;
+  --card:       #fffaf0;
+  --text:       #2d2418;
+  --text-soft:  #6b5d44;
+  --accent:     #a8703a;
+  --accent-dk:  #7a4f23;
+  --line:       #c8b894;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-01">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 02 MONO -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#fafafa" data-hex="#fafafa"></span>
+          <span style="background:#f0f0f0" data-hex="#f0f0f0"></span>
+          <span style="background:#4a4a4a" data-hex="#4a4a4a"></span>
+          <span style="background:#1a1a1a" data-hex="#1a1a1a"></span>
+          <span style="background:#c8392c" data-hex="#c8392c"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">02 MONO</div>
+          <div class="palette-name">モノクロモダン × 朱アクセント</div>
+          <div class="palette-use">弁護士・税理士・建築事務所・写真家</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-02">:root {
+  --bg-base:    #fafafa;
+  --bg-soft:    #f0f0f0;
+  --card:       #ffffff;
+  --text:       #1a1a1a;
+  --text-soft:  #4a4a4a;
+  --accent:     #c8392c;
+  --accent-dk:  #8a2620;
+  --line:       #d0d0d0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-02">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 03 FRESH -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#e8f4f8" data-hex="#e8f4f8"></span>
+          <span style="background:#a8c8e0" data-hex="#a8c8e0"></span>
+          <span style="background:#7fc9a8" data-hex="#7fc9a8"></span>
+          <span style="background:#1a3a5c" data-hex="#1a3a5c"></span>
+          <span style="background:#ffffff" data-hex="#ffffff"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">03 FRESH</div>
+          <div class="palette-name">水色 × ネイビー × ミント</div>
+          <div class="palette-use">歯科・整体・ヨガ・カフェ・ペットサロン</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-03">:root {
+  --bg-base:    #e8f4f8;
+  --bg-soft:    #ffffff;
+  --card:       #ffffff;
+  --text:       #1a3a5c;
+  --text-soft:  #5a7a9c;
+  --accent:     #7fc9a8;
+  --accent-dk:  #4a9e7e;
+  --secondary:  #a8c8e0;
+  --line:       #c8d8e8;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-03">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 04 BLOSSOM -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f4e4e1" data-hex="#f4e4e1"></span>
+          <span style="background:#fff8f5" data-hex="#fff8f5"></span>
+          <span style="background:#c97b6e" data-hex="#c97b6e"></span>
+          <span style="background:#8a7565" data-hex="#8a7565"></span>
+          <span style="background:#9a9560" data-hex="#9a9560"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">04 BLOSSOM</div>
+          <div class="palette-name">くすみピンク × テラコッタ × グレージュ</div>
+          <div class="palette-use">美容室・ネイル・エステ・花屋・パティスリー</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-04">:root {
+  --bg-base:    #f4e4e1;
+  --bg-soft:    #fff8f5;
+  --card:       #ffffff;
+  --text:       #5a4540;
+  --text-soft:  #8a7565;
+  --accent:     #c97b6e;
+  --accent-dk:  #a85e52;
+  --secondary:  #9a9560;
+  --line:       #e8d4cf;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-04">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 05 INDUSTRIAL -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#e8e6e0" data-hex="#e8e6e0"></span>
+          <span style="background:#d4d2cc" data-hex="#d4d2cc"></span>
+          <span style="background:#f4c430" data-hex="#f4c430"></span>
+          <span style="background:#3a3a3a" data-hex="#3a3a3a"></span>
+          <span style="background:#1a1a1a" data-hex="#1a1a1a"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">05 INDUSTRIAL</div>
+          <div class="palette-name">無骨グレー × イエロー警告色</div>
+          <div class="palette-use">工務店・職人・町工場・自動車整備</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-05">:root {
+  --bg-base:    #e8e6e0;
+  --bg-soft:    #d4d2cc;
+  --card:       #ffffff;
+  --text:       #1a1a1a;
+  --text-soft:  #4a4a4a;
+  --accent:     #f4c430;
+  --accent-dk:  #c4a020;
+  --secondary:  #3a3a3a;
+  --line:       #b0aea8;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-05">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 06 NATURE -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f5f1e8" data-hex="#f5f1e8"></span>
+          <span style="background:#588157" data-hex="#588157"></span>
+          <span style="background:#3a5a40" data-hex="#3a5a40"></span>
+          <span style="background:#2d3a2c" data-hex="#2d3a2c"></span>
+          <span style="background:#e76f51" data-hex="#e76f51"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">06 NATURE</div>
+          <div class="palette-name">深緑 × アースベージュ × 橙アクセント</div>
+          <div class="palette-use">オーガニック・農園・自然食・ハーブ屋</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-06">:root {
+  --bg-base:    #f5f1e8;
+  --bg-soft:    #e8e4d8;
+  --card:       #ffffff;
+  --text:       #2d3a2c;
+  --text-soft:  #5a6856;
+  --accent:     #3a5a40;
+  --accent-dk:  #2a4530;
+  --secondary:  #588157;
+  --highlight:  #e76f51;
+  --line:       #c8c2b0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-06">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 07 LUXE -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#0a0a0a" data-hex="#0a0a0a"></span>
+          <span style="background:#1a1a1a" data-hex="#1a1a1a"></span>
+          <span style="background:#d4af37" data-hex="#d4af37"></span>
+          <span style="background:#722f37" data-hex="#722f37"></span>
+          <span style="background:#f5f5f5" data-hex="#f5f5f5"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">07 LUXE</div>
+          <div class="palette-name">漆黒 × ゴールド × ボルドー</div>
+          <div class="palette-use">高級バー・ジュエリー・高級レストラン</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-07">:root {
+  --bg-base:    #0a0a0a;
+  --bg-soft:    #1a1a1a;
+  --card:       #181818;
+  --text:       #f5f5f5;
+  --text-soft:  #b8b8b8;
+  --accent:     #d4af37;
+  --accent-dk:  #9a7e26;
+  --secondary:  #722f37;
+  --line:       #2a2a2a;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-07">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 08 POP -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#fef3c7" data-hex="#fef3c7"></span>
+          <span style="background:#ec4899" data-hex="#ec4899"></span>
+          <span style="background:#06b6d4" data-hex="#06b6d4"></span>
+          <span style="background:#fbbf24" data-hex="#fbbf24"></span>
+          <span style="background:#1f2937" data-hex="#1f2937"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">08 POP</div>
+          <div class="palette-name">ピンク × シアン × イエロー</div>
+          <div class="palette-use">キッズ・玩具店・イベント企画</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-08">:root {
+  --bg-base:    #fef3c7;
+  --bg-soft:    #ffffff;
+  --card:       #ffffff;
+  --text:       #1f2937;
+  --text-soft:  #4b5563;
+  --accent:     #ec4899;
+  --accent-dk:  #be185d;
+  --secondary:  #06b6d4;
+  --highlight:  #fbbf24;
+  --line:       #f3e8d4;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-08">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 09 TECH -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f8fafc" data-hex="#f8fafc"></span>
+          <span style="background:#e2e8f0" data-hex="#e2e8f0"></span>
+          <span style="background:#22d3ee" data-hex="#22d3ee"></span>
+          <span style="background:#a78bfa" data-hex="#a78bfa"></span>
+          <span style="background:#0f172a" data-hex="#0f172a"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">09 TECH</div>
+          <div class="palette-name">シアン × ネイビー × パープル</div>
+          <div class="palette-use">IT・スタートアップ・SaaS・コワーキング</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-09">:root {
+  --bg-base:    #f8fafc;
+  --bg-soft:    #e2e8f0;
+  --card:       #ffffff;
+  --text:       #0f172a;
+  --text-soft:  #475569;
+  --accent:     #22d3ee;
+  --accent-dk:  #0891b2;
+  --secondary:  #a78bfa;
+  --line:       #cbd5e1;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-09">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 10 WAFU -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f4ecd8" data-hex="#f4ecd8"></span>
+          <span style="background:#e8dcc0" data-hex="#e8dcc0"></span>
+          <span style="background:#b7282e" data-hex="#b7282e"></span>
+          <span style="background:#2d4a3e" data-hex="#2d4a3e"></span>
+          <span style="background:#b8860b" data-hex="#b8860b"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">10 WAFU</div>
+          <div class="palette-name">和紙 × 朱 × 深緑 × 金</div>
+          <div class="palette-use">和食・旅館・温泉・茶道教室・呉服店</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-10">:root {
+  --bg-base:    #f4ecd8;
+  --bg-soft:    #e8dcc0;
+  --card:       #fffcf5;
+  --text:       #2c2620;
+  --text-soft:  #6b5d44;
+  --accent:     #b7282e;
+  --accent-dk:  #8a1e22;
+  --secondary:  #2d4a3e;
+  --gold:       #b8860b;
+  --line:       #c8b894;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-10">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 11 OCEAN -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#e0f4f8" data-hex="#e0f4f8"></span>
+          <span style="background:#a8d8e8" data-hex="#a8d8e8"></span>
+          <span style="background:#0077b6" data-hex="#0077b6"></span>
+          <span style="background:#023e7a" data-hex="#023e7a"></span>
+          <span style="background:#ffd166" data-hex="#ffd166"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">11 OCEAN</div>
+          <div class="palette-name">深海ブルー × ターコイズ × サンドゴールド</div>
+          <div class="palette-use">リゾート・ビーチショップ・サーフ用品・スイミングスクール</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-11">:root {
+  --bg-base:    #e0f4f8;
+  --bg-soft:    #c8e6f0;
+  --card:       #ffffff;
+  --text:       #023047;
+  --text-soft:  #5a7a8c;
+  --accent:     #0077b6;
+  --accent-dk:  #023e7a;
+  --secondary:  #5fb8a9;
+  --highlight:  #ffd166;
+  --line:       #a0c8d8;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-11">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 12 SUNSET -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#fff3e0" data-hex="#fff3e0"></span>
+          <span style="background:#ffb088" data-hex="#ffb088"></span>
+          <span style="background:#ff6b35" data-hex="#ff6b35"></span>
+          <span style="background:#d4458a" data-hex="#d4458a"></span>
+          <span style="background:#4a2c20" data-hex="#4a2c20"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">12 SUNSET</div>
+          <div class="palette-name">夕焼けオレンジ × ピンク × チャコール</div>
+          <div class="palette-use">カフェ・ベーカリー・観光地・スイーツ店・写真スタジオ</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-12">:root {
+  --bg-base:    #fff3e0;
+  --bg-soft:    #ffe0b2;
+  --card:       #ffffff;
+  --text:       #4a2c20;
+  --text-soft:  #7a5a48;
+  --accent:     #ff6b35;
+  --accent-dk:  #c84a1e;
+  --secondary:  #d4458a;
+  --highlight:  #f7c948;
+  --line:       #f0c8a0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-12">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 13 MIDNIGHT -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#0a1a2e" data-hex="#0a1a2e"></span>
+          <span style="background:#16213e" data-hex="#16213e"></span>
+          <span style="background:#9d4edd" data-hex="#9d4edd"></span>
+          <span style="background:#e0aaff" data-hex="#e0aaff"></span>
+          <span style="background:#c0c0c0" data-hex="#c0c0c0"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">13 MIDNIGHT</div>
+          <div class="palette-name">深紺 × パープル × シルバー</div>
+          <div class="palette-use">天文・占い・ナイトクラブ・スピリチュアル・サイバー系</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-13">:root {
+  --bg-base:    #0a1a2e;
+  --bg-soft:    #16213e;
+  --card:       #1a2a44;
+  --text:       #e6e6fa;
+  --text-soft:  #a8a8c0;
+  --accent:     #9d4edd;
+  --accent-dk:  #6a23a8;
+  --secondary:  #c0c0c0;
+  --highlight:  #e0aaff;
+  --line:       #2a3a4e;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-13">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 14 CORAL -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#fce7e0" data-hex="#fce7e0"></span>
+          <span style="background:#fff0ea" data-hex="#fff0ea"></span>
+          <span style="background:#ff7f6b" data-hex="#ff7f6b"></span>
+          <span style="background:#e85d49" data-hex="#e85d49"></span>
+          <span style="background:#5cb3a8" data-hex="#5cb3a8"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">14 CORAL</div>
+          <div class="palette-name">コーラル × クリーム × ターコイズ</div>
+          <div class="palette-use">エステ・スパ・ライフスタイル・ヨガ・女性向けカフェ</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-14">:root {
+  --bg-base:    #fce7e0;
+  --bg-soft:    #fff0ea;
+  --card:       #ffffff;
+  --text:       #4a2c28;
+  --text-soft:  #8a5e58;
+  --accent:     #ff7f6b;
+  --accent-dk:  #e85d49;
+  --secondary:  #5cb3a8;
+  --line:       #f0c8c0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-14">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 15 MATCHA -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f0ede0" data-hex="#f0ede0"></span>
+          <span style="background:#e4dfc8" data-hex="#e4dfc8"></span>
+          <span style="background:#6b7f3e" data-hex="#6b7f3e"></span>
+          <span style="background:#4a5a28" data-hex="#4a5a28"></span>
+          <span style="background:#c4a878" data-hex="#c4a878"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">15 MATCHA</div>
+          <div class="palette-name">抹茶緑 × 生成 × 薄茶</div>
+          <div class="palette-use">茶舗・和カフェ・健康志向・ヘルシー食堂・ヨガスタジオ</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-15">:root {
+  --bg-base:    #f0ede0;
+  --bg-soft:    #e4dfc8;
+  --card:       #faf8ee;
+  --text:       #2a3018;
+  --text-soft:  #6a7048;
+  --accent:     #6b7f3e;
+  --accent-dk:  #4a5a28;
+  --secondary:  #c4a878;
+  --line:       #c8c8a8;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-15">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 16 CREAM -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#fdf5e8" data-hex="#fdf5e8"></span>
+          <span style="background:#f7ead0" data-hex="#f7ead0"></span>
+          <span style="background:#d4a574" data-hex="#d4a574"></span>
+          <span style="background:#a87848" data-hex="#a87848"></span>
+          <span style="background:#c8b888" data-hex="#c8b888"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">16 CREAM</div>
+          <div class="palette-name">クリーム × ミルク × キャメル</div>
+          <div class="palette-use">パン屋・洋菓子店・カフェ・スイーツ・ヴィンテージ家具店</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-16">:root {
+  --bg-base:    #fdf5e8;
+  --bg-soft:    #f7ead0;
+  --card:       #ffffff;
+  --text:       #4a3a20;
+  --text-soft:  #8a7858;
+  --accent:     #d4a574;
+  --accent-dk:  #a87848;
+  --secondary:  #c8b888;
+  --line:       #e8d8b0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-16">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 17 NEON -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#0a0a0a" data-hex="#0a0a0a"></span>
+          <span style="background:#1a1a1a" data-hex="#1a1a1a"></span>
+          <span style="background:#ff006e" data-hex="#ff006e"></span>
+          <span style="background:#9fff00" data-hex="#9fff00"></span>
+          <span style="background:#00f0ff" data-hex="#00f0ff"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">17 NEON</div>
+          <div class="palette-name">ネオンピンク × ライム × サイバーブルー</div>
+          <div class="palette-use">クラブ・ゲーミング・若者向けブランド・ストリート・ナイトイベント</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-17">:root {
+  --bg-base:    #0a0a0a;
+  --bg-soft:    #1a1a1a;
+  --card:       #1a1a1a;
+  --text:       #ffffff;
+  --text-soft:  #a0a0a0;
+  --accent:     #ff006e;
+  --accent-dk:  #c8004f;
+  --secondary:  #9fff00;
+  --highlight:  #00f0ff;
+  --line:       #2a2a2a;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-17">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 18 EARTH -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f0e6d8" data-hex="#f0e6d8"></span>
+          <span style="background:#e0d0b8" data-hex="#e0d0b8"></span>
+          <span style="background:#b85c38" data-hex="#b85c38"></span>
+          <span style="background:#8a3a20" data-hex="#8a3a20"></span>
+          <span style="background:#5a6840" data-hex="#5a6840"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">18 EARTH</div>
+          <div class="palette-name">テラコッタ × サンド × オリーブ</div>
+          <div class="palette-use">ボヘミアン雑貨・民芸品店・ヴィーガンカフェ・陶器店・キャンプ用品</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-18">:root {
+  --bg-base:    #f0e6d8;
+  --bg-soft:    #e0d0b8;
+  --card:       #faf2e4;
+  --text:       #3a2820;
+  --text-soft:  #6a5848;
+  --accent:     #b85c38;
+  --accent-dk:  #8a3a20;
+  --secondary:  #5a6840;
+  --line:       #c8b898;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-18">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 19 MARINE -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f8fafc" data-hex="#f8fafc"></span>
+          <span style="background:#e0e8f0" data-hex="#e0e8f0"></span>
+          <span style="background:#003049" data-hex="#003049"></span>
+          <span style="background:#d62828" data-hex="#d62828"></span>
+          <span style="background:#9d0d0d" data-hex="#9d0d0d"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">19 MARINE</div>
+          <div class="palette-name">ネイビー × ホワイト × レッド</div>
+          <div class="palette-use">マリン雑貨・ヨットクラブ・船舶用品・スポーツ用品・理髪店</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-19">:root {
+  --bg-base:    #f8fafc;
+  --bg-soft:    #e0e8f0;
+  --card:       #ffffff;
+  --text:       #003049;
+  --text-soft:  #5a6878;
+  --accent:     #d62828;
+  --accent-dk:  #9d0d0d;
+  --secondary:  #003049;
+  --line:       #c0d0e0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-19">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 20 ROYAL -->
+      <div class="palette-card">
+        <div class="palette-strip">
+          <span style="background:#f3eef7" data-hex="#f3eef7"></span>
+          <span style="background:#e8dff0" data-hex="#e8dff0"></span>
+          <span style="background:#7b2cbf" data-hex="#7b2cbf"></span>
+          <span style="background:#5a189a" data-hex="#5a189a"></span>
+          <span style="background:#c0c0c0" data-hex="#c0c0c0"></span>
+        </div>
+        <div class="palette-body">
+          <div class="palette-no">20 ROYAL</div>
+          <div class="palette-name">ロイヤルパープル × ラベンダー × シルバー</div>
+          <div class="palette-use">高級サロン・占い・ジュエリー・コスメ・スピリチュアル系</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-20">:root {
+  --bg-base:    #f3eef7;
+  --bg-soft:    #e8dff0;
+  --card:       #ffffff;
+  --text:       #2a1838;
+  --text-soft:  #6a5a78;
+  --accent:     #7b2cbf;
+  --accent-dk:  #5a189a;
+  --secondary:  #c8a8d8;
+  --highlight:  #c0c0c0;
+  --line:       #d8c8e0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-20">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 章2 3色配色の基本理論 ========== -->
+  <section class="chapter">
+    <span class="ch-no">CHAPTER 02</span>
+    <h2>3色配色の黄金比 ─ 70 / 25 / 5</h2>
+    <p class="ch-lead">
+      迷ったらこの比率。3つの色を「ベース・サブ・アクセント」で組み合わせると、それだけで統一感が出ます。
+    </p>
+
+    <div class="ratio-bar">
+      <div class="r70">ベース 70%</div>
+      <div class="r25">サブ 25%</div>
+      <div class="r5">アクセント 5%</div>
+    </div>
+
+    <table class="ratio-table">
+      <tr>
+        <th><span class="swatch" style="background:#a8703a"></span>ベース</th>
+        <td>背景・余白・文字本体に使う「全体の顔」。明るすぎず、暗すぎない、目に優しい色を選ぶ。例: ベージュ・水色・白・薄グレー</td>
+      </tr>
+      <tr>
+        <th><span class="swatch" style="background:#6b5d44"></span>サブ</th>
+        <td>見出し・帯・カードの縁に使う「補強色」。ベースより少し暗いか深い色。ベースと同系色だと自然に馴染む。</td>
+      </tr>
+      <tr>
+        <th><span class="swatch" style="background:#c8392c"></span>アクセント</th>
+        <td>ボタン・リンク・「ここを見て」と言いたい数字に使う「目立たせ色」。ベース＆サブと反対色の補色か、明度差の大きい色。</td>
+      </tr>
+    </table>
+
+    <ul class="tips">
+      <li><strong>アクセントは5%以下に抑える。</strong>使いすぎると全部が目立たなくなる</li>
+      <li>初心者は <strong>ベースとサブを同系色（明度違い）</strong> でまとめると失敗しない</li>
+      <li>白と黒は <strong>万能色</strong>。テキストと背景の基本</li>
+    </ul>
+  </section>
+
+  <!-- ========== 章3 アレンジ4手法（CSSコピー付き） ========== -->
+  <section class="chapter">
+    <span class="ch-no">CHAPTER 03</span>
+    <h2>4つのアレンジ手法</h2>
+    <p class="ch-lead">
+      テンプレの配色を「自社らしく」変えたいときに使える4つの手法。WARM（01）をベースにアレンジしたCSSをそれぞれ用意したので、コピーしてそのまま使えます。
+    </p>
+
+    <div class="arrange-grid">
+
+      <!-- 手法1：明度シフト -->
+      <div class="arrange-card">
+        <div class="arrange-body">
+          <h3><span class="step">1</span>明度シフト</h3>
+          <p class="desc">元のパレットを「全体的に明るく」または「暗く」するだけ。色相は変えない。柔らかい印象や格調高い印象を作れます。</p>
+          <div class="demo">
+            <span style="background:#a8703a"></span>
+            <span style="background:#b9854f"></span>
+            <span style="background:#c99a64"></span>
+            <span style="background:#daaf79"></span>
+          </div>
+          <div class="ex">WARM全色を 約20%明るく</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-arrange-1">:root {
+  --bg-base:    #fbf7ee;
+  --bg-soft:    #f3ebd6;
+  --bg-deep:    #ebdcb9;
+  --card:       #ffffff;
+  --text:       #4a3c2c;
+  --text-soft:  #8a7b5e;
+  --accent:     #c99a64;
+  --accent-dk:  #a37953;
+  --line:       #d8c8a8;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-arrange-1">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 手法2：色相回転 -->
+      <div class="arrange-card">
+        <div class="arrange-body">
+          <h3><span class="step">2</span>色相を回す</h3>
+          <p class="desc">茶色→オレンジ→赤、青→水色→緑、のように色相環を少し回すと印象が変わります。明度・彩度は変えないので統一感は維持されます。</p>
+          <div class="demo">
+            <span style="background:#3a82a8"></span>
+            <span style="background:#e6eff7"></span>
+            <span style="background:#235a7a"></span>
+            <span style="background:#1a3850"></span>
+          </div>
+          <div class="ex">WARMの色相を青系に回転</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-arrange-2">:root {
+  --bg-base:    #e6eff7;
+  --bg-soft:    #c8e0ec;
+  --bg-deep:    #a8d0e0;
+  --card:       #f0faff;
+  --text:       #182d4a;
+  --text-soft:  #44606b;
+  --accent:     #3a82a8;
+  --accent-dk:  #235a7a;
+  --line:       #94b8c8;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-arrange-2">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 手法3：アクセント入替 -->
+      <div class="arrange-card">
+        <div class="arrange-body">
+          <h3><span class="step">3</span>アクセントだけ入れ替える</h3>
+          <p class="desc">ベース・サブはそのまま、アクセントだけ別の色に。一番リスクが低く効果が出る方法。「赤→青」「金→銀」など。</p>
+          <div class="demo">
+            <span style="background:#f7f1e6"></span>
+            <span style="background:#ece0c8"></span>
+            <span style="background:#2d6cc8"></span>
+            <span style="background:#1e4d99"></span>
+          </div>
+          <div class="ex">WARMのアクセントだけ青に入替</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-arrange-3">:root {
+  --bg-base:    #f7f1e6;
+  --bg-soft:    #ece0c8;
+  --bg-deep:    #e0d0a8;
+  --card:       #fffaf0;
+  --text:       #2d2418;
+  --text-soft:  #6b5d44;
+  --accent:     #2d6cc8;
+  --accent-dk:  #1e4d99;
+  --line:       #c8b894;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-arrange-3">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 手法4：トーン揃え -->
+      <div class="arrange-card">
+        <div class="arrange-body">
+          <h3><span class="step">4</span>トーンを揃える</h3>
+          <p class="desc">全色に少しグレーを混ぜて彩度を下げる。落ち着き・上品さが出る。逆に彩度を上げるとポップになります。</p>
+          <div class="demo">
+            <span style="background:#efeae0"></span>
+            <span style="background:#d8cfbe"></span>
+            <span style="background:#97877a"></span>
+            <span style="background:#6e6358"></span>
+          </div>
+          <div class="ex">WARMの彩度を約60%下げてくすみ系に</div>
+        </div>
+        <details class="css-block">
+          <summary>📋 CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-arrange-4">:root {
+  --bg-base:    #efeae0;
+  --bg-soft:    #d8cfbe;
+  --bg-deep:    #c4baa8;
+  --card:       #faf6ef;
+  --text:       #3a3328;
+  --text-soft:  #7a7268;
+  --accent:     #97877a;
+  --accent-dk:  #6e6358;
+  --line:       #b8aea0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-arrange-4">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== 章4 CSS変数の編集ガイド ========== -->
+  <section class="chapter">
+    <span class="ch-no">CHAPTER 04</span>
+    <h2>編集はここだけ ─ :root の CSS 変数</h2>
+    <p class="ch-lead">
+      各テンプレの先頭にある <code>:root { … }</code> ブロックを書き換えると、配色がページ全体に反映されます。
+    </p>
+
+    <div class="code-box">
+<pre><span class="com">/* テンプレ先頭の :root を書き換える */</span>
+
+<span class="sel">:root</span> <span class="punc">{</span>
+
+  <span class="com">/* ── 背景まわり ────────────────── */</span>
+  <span class="key">--bg-base</span>:    <span class="val">#f7f1e6</span>;  <span class="com">/* メイン背景色（一番広く使う色） */</span>
+  <span class="key">--bg-soft</span>:    <span class="val">#ece0c8</span>;  <span class="com">/* サブ背景（カード・帯など）   */</span>
+  <span class="key">--card</span>:       <span class="val">#fffaf0</span>;  <span class="com">/* カード単体の背景             */</span>
+
+  <span class="com">/* ── 文字色 ─────────────────── */</span>
+  <span class="key">--text</span>:       <span class="val">#2d2418</span>;  <span class="com">/* 本文の文字色（黒に近い色）   */</span>
+  <span class="key">--text-soft</span>:  <span class="val">#6b5d44</span>;  <span class="com">/* 補助テキスト（やや薄い色）   */</span>
+
+  <span class="com">/* ── アクセント色（ここが一番効く） ── */</span>
+  <span class="key">--accent</span>:     <span class="val">#a8703a</span>;  <span class="com">/* ボタン・リンク・強調色       */</span>
+  <span class="key">--accent-dk</span>:  <span class="val">#7a4f23</span>;  <span class="com">/* アクセントの濃いバージョン   */</span>
+
+  <span class="com">/* ── 罫線・境界線 ─────────────── */</span>
+  <span class="key">--line</span>:       <span class="val">#c8b894</span>;  <span class="com">/* 区切り線・カードの縁         */</span>
+
+<span class="punc">}</span>
+</pre>
+      <div class="copy-row">
+        <button class="copy-btn" data-target="" id="root-copy-btn">クリップボードにコピー</button>
+      </div>
+    </div>
+
+    <ul class="tips">
+      <li>編集はHEX値（<code>#xxxxxx</code>）の部分だけ。コロンの右側を書き換えれば反映されます</li>
+      <li>HEX値は大文字小文字どちらでもOK。<code>#FFFFFF</code> と <code>#ffffff</code> は同じ</li>
+      <li>色を選ぶときは <a href="https://www.color-hex.com/" target="_blank" rel="noopener">color-hex.com</a> などのカラーピッカーが便利</li>
+      <li>変更後はブラウザでF5（再読み込み）すると反映されます</li>
+      <li>アクセント色を変えると、ボタン・リンク・強調文字がすべて連動して変わります</li>
+    </ul>
+  </section>
+
+  <!-- ========== 章5 実例（CSSコピー付き） ========== -->
+  <section class="chapter">
+    <span class="ch-no">CHAPTER 05</span>
+    <h2>配色入れ替え実例 ─ 別業種でも使える発想転換</h2>
+    <p class="ch-lead">
+      「自分の業種にぴったりのテンプレがない…」と感じたら、別のテンプレの構造をそのまま使い、配色だけ入れ替える方法があります。下の各実例の「📋 CSSを取得」をコピーすると、すぐ試せます。
+    </p>
+
+    <!-- 実例 ① -->
+    <div class="swap-block">
+      <h3>実例 ①：MONO構造 × NATURE配色 = 自然派の法律事務所</h3>
+      <div class="swap-row">
+        <div class="swap-card">
+          <div class="label">FROM</div>
+          <div class="title">02 MONO（黒×白×朱）</div>
+          <div class="strip">
+            <span style="background:#fafafa"></span>
+            <span style="background:#4a4a4a"></span>
+            <span style="background:#1a1a1a"></span>
+            <span style="background:#c8392c"></span>
+          </div>
+        </div>
+        <div class="swap-arrow">→</div>
+        <div class="swap-card">
+          <div class="label">TO</div>
+          <div class="title">深緑×ベージュにアレンジ</div>
+          <div class="strip">
+            <span style="background:#f5f1e8"></span>
+            <span style="background:#588157"></span>
+            <span style="background:#3a5a40"></span>
+            <span style="background:#e76f51"></span>
+          </div>
+        </div>
+      </div>
+      <div class="swap-tip">
+        <strong>使い方：</strong>MONOのきりっとした構造を残しつつ、配色だけNATUREの深緑に。<br>
+        農業法務・環境分野に強い法律事務所など、専門特化を表現したい士業に最適。
+      </div>
+      <div class="swap-css-wrap">
+        <details class="css-block">
+          <summary>📋 適用CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-swap-1">:root {
+  --bg-base:    #f5f1e8;
+  --bg-soft:    #e8e4d8;
+  --card:       #ffffff;
+  --text:       #2d3a2c;
+  --text-soft:  #5a6856;
+  --accent:     #3a5a40;
+  --accent-dk:  #2a4530;
+  --secondary:  #588157;
+  --highlight:  #e76f51;
+  --line:       #c8c2b0;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-swap-1">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- 実例 ② -->
+    <div class="swap-block">
+      <h3>実例 ②：WAFU構造 × LUXE配色 = 高級料亭</h3>
+      <div class="swap-row">
+        <div class="swap-card">
+          <div class="label">FROM</div>
+          <div class="title">10 WAFU（和紙×朱×深緑）</div>
+          <div class="strip">
+            <span style="background:#f4ecd8"></span>
+            <span style="background:#e8dcc0"></span>
+            <span style="background:#b7282e"></span>
+            <span style="background:#2d4a3e"></span>
+          </div>
+        </div>
+        <div class="swap-arrow">→</div>
+        <div class="swap-card">
+          <div class="label">TO</div>
+          <div class="title">黒×金にアレンジ</div>
+          <div class="strip">
+            <span style="background:#0a0a0a"></span>
+            <span style="background:#1a1a1a"></span>
+            <span style="background:#d4af37"></span>
+            <span style="background:#722f37"></span>
+          </div>
+        </div>
+      </div>
+      <div class="swap-tip">
+        <strong>使い方：</strong>WAFUの明朝体・四季の演出はそのまま、配色だけ漆黒×金に。<br>
+        銀座の高級割烹・ミシュランの和食店など、和の中でも格上感を出したいときに。
+      </div>
+      <div class="swap-css-wrap">
+        <details class="css-block">
+          <summary>📋 適用CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-swap-2">:root {
+  --bg-base:    #0a0a0a;
+  --bg-soft:    #1a1a1a;
+  --card:       #181818;
+  --text:       #f5f5f5;
+  --text-soft:  #b8b8b8;
+  --accent:     #d4af37;
+  --accent-dk:  #9a7e26;
+  --secondary:  #722f37;
+  --gold:       #d4af37;
+  --line:       #2a2a2a;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-swap-2">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- 実例 ③ -->
+    <div class="swap-block">
+      <h3>実例 ③：FRESH構造 × POP配色 = 子ども歯科</h3>
+      <div class="swap-row">
+        <div class="swap-card">
+          <div class="label">FROM</div>
+          <div class="title">03 FRESH（水色×ネイビー×ミント）</div>
+          <div class="strip">
+            <span style="background:#e8f4f8"></span>
+            <span style="background:#a8c8e0"></span>
+            <span style="background:#7fc9a8"></span>
+            <span style="background:#1a3a5c"></span>
+          </div>
+        </div>
+        <div class="swap-arrow">→</div>
+        <div class="swap-card">
+          <div class="label">TO</div>
+          <div class="title">ピンク×イエローにアレンジ</div>
+          <div class="strip">
+            <span style="background:#fef3c7"></span>
+            <span style="background:#ec4899"></span>
+            <span style="background:#fbbf24"></span>
+            <span style="background:#06b6d4"></span>
+          </div>
+        </div>
+      </div>
+      <div class="swap-tip">
+        <strong>使い方：</strong>FRESHの清潔感ある構造はそのまま、配色をPOPのカラフルさに。<br>
+        小児歯科・子ども専門クリニック・キッズ向け整体など、子どもが「行きたい！」と思える明るさを演出。
+      </div>
+      <div class="swap-css-wrap">
+        <details class="css-block">
+          <summary>📋 適用CSSを取得</summary>
+          <div class="css-wrap">
+<pre id="css-swap-3">:root {
+  --bg-base:    #fef3c7;
+  --bg-soft:    #ffffff;
+  --card:       #ffffff;
+  --text:       #1f2937;
+  --text-soft:  #4b5563;
+  --accent:     #ec4899;
+  --accent-dk:  #be185d;
+  --secondary:  #06b6d4;
+  --highlight:  #fbbf24;
+  --line:       #f3e8d4;
+}</pre>
+            <div class="copy-row">
+              <button class="copy-btn" data-target="css-swap-3">クリップボードにコピー</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ========== 章6 注意点 ========== -->
+  <section class="chapter">
+    <span class="ch-no">CHAPTER 06</span>
+    <h2>失敗しないための5つの心得</h2>
+    <p class="ch-lead">
+      配色を変えるときに、初心者が陥りがちな罠と対策。
+    </p>
+    <ul class="tips">
+      <li><strong>色を3つ以上増やさない</strong> ─ ベース・サブ・アクセントの3色＋白黒だけで十分。多すぎると統一感が崩れる</li>
+      <li><strong>テキストと背景のコントラストは必須</strong> ─ #555 / #fff は読める。#777 / #888 は読めない。スマホで実際に見て確認</li>
+      <li><strong>アクセント色はボタン・リンク・数字だけ</strong> ─ 「ここを押してほしい」場所だけに使うと効果絶大</li>
+      <li><strong>業種の「常識色」から大きく外れない</strong> ─ 病院でショッキングピンクは違和感。常識±20%の範囲で個性を出す</li>
+      <li><strong>変えたら必ずスマホで見る</strong> ─ PCで綺麗でも、スマホだと暗すぎることがある</li>
+    </ul>
+  </section>
+
+  <footer>
+    ― 配色アレンジガイド ― <br><br>
+    <a href="index.html">← テンプレ一覧に戻る</a>
+  
+  <p class="__pixabay-credit">画像提供: <a href="https://pixabay.com/" target="_blank" rel="noopener noreferrer">Pixabay</a></p>
+  <p class="__copyright">© 2026 有限会社アートソウル ／ <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+</footer>
+
+</div>
+
+<!-- ========== トースト通知 ========== -->
+<div class="toast" id="toast">✓ クリップボードにコピーしました</div>
+
+<script>
+  // ========== クリップボード書き込み（フォールバック付き） ==========
+  function copyToClipboard(text) {
+    if (navigator.clipboard && document.hasFocus()) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      ta.setAttribute('readonly', '');
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      let success = false;
+      try { success = document.execCommand('copy'); } catch (e) { success = false; }
+      document.body.removeChild(ta);
+      if (success) resolve();
+      else reject(new Error('コピーに失敗しました'));
+    });
+  }
+
+  // ========== コピーボタン処理 ==========
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      let text = '';
+      if (targetId) {
+        const el = document.getElementById(targetId);
+        text = el ? el.textContent : '';
+      } else if (btn.id === 'root-copy-btn') {
+        const pre = btn.closest('.code-box').querySelector('pre');
+        text = pre ? pre.textContent : '';
+      }
+      if (!text) return;
+      copyToClipboard(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ コピーしました';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+        showToast();
+      }).catch(err => {
+        alert('コピーに失敗しました。手動でテキストを選択してコピーしてください。');
+      });
+    });
+  });
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (message) toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      // 表示が消えた後に既定メッセージに戻す
+      setTimeout(() => {
+        if (!toast.classList.contains('show')) {
+          toast.textContent = '✓ クリップボードにコピーしました';
+        }
+      }, 400);
+    }, 2000);
+  }
+
+  // ========== 配色スウォッチのクリックでHEXコピー ==========
+  document.querySelectorAll('.palette-strip span[data-hex]').forEach(sw => {
+    sw.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const hex = sw.getAttribute('data-hex');
+      if (!hex) return;
+      copyToClipboard(hex).then(() => {
+        sw.classList.add('__hex-copied');
+        showToast('✓ ' + hex + ' をコピーしました');
+        setTimeout(() => sw.classList.remove('__hex-copied'), 1100);
+      }).catch(() => {
+        alert('コピーに失敗しました: ' + hex);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
